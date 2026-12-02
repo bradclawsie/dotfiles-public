@@ -1,14 +1,34 @@
+(security) {
+    header {
+        Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000"
+    }
+}
+
 b7j0c.org {
-	root * /usr/local/www
-	file_server
+    import security
+    root * /usr/local/www
+    file_server {
+        hide .git .env
+    }
 }
 
 grokloc.com {
-	root * /usr/local/www-grokloc
-	file_server
+    import security
+    root * /usr/local/www-grokloc
+    file_server {
+        hide .git .env
+    }
 }
 
 batonpass.systems {
-	root * /usr/local/www-batonpass
-	file_server
+    import security
+    root * /usr/local/www-batonpass
+    file_server {
+        hide .git .env
+    }
 }

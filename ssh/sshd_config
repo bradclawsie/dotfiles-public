@@ -10,3 +10,17 @@ PermitRootLogin no
 PermitEmptyPasswords no
 PubkeyAuthentication yes
 AllowUsers brad git
+AuthenticationMethods publickey
+MaxAuthTries 3
+LoginGraceTime 30
+PermitUserEnvironment no
+AllowAgentForwarding no
+PermitTunnel no
+AllowTcpForwarding no
+DisableForwarding yes
+PermitUserRC no
+RequiredRSASize 2048
+
+Match User git
+    DisableForwarding yes
+    PermitTTY no
