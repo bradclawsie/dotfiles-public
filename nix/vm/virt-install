@@ -1,0 +1,12 @@
+virt-install \
+                      --name dev \
+                      --memory 8192 \
+                      --vcpus 4 \
+                      --cpu host-passthrough \
+                      --disk size=150,format=qcow2,bus=virtio \
+                      --os-variant generic \
+                      --network network=default,model=virtio \
+                      --graphics none \
+                      --console pty,target_type=serial \
+                      --location /var/lib/libvirt/boot/nixos-minimal.iso,kernel=boot/nix/store/150572f9hbcd2c30wnqlhs8cmbqjz0af-linux-6.18.66/bzImage,initrd=boot/nix/store/gcw3jyimlfxl2gvxwrdhpqbx0dpkk9xx-initrd-linux-6.18.66/initrd \
+                      --extra-args 'init=/nix/store/25zhaz4x7kfk0g3556rd467nsz1d8hqw-nixos-system-nixos-26.11.937.dd3cfcafd316/init nohibernate root=fstab loglevel=4 lsm=landlock,yama,bpf console=ttyS0,115200n8'

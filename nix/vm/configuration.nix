@@ -1,0 +1,95 @@
+
+{ pkgs, ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  # Boot
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/vda";
+    extraConfig = ''
+      serial --unit=0 --speed=115200
+      terminal_input serial
+      terminal_output serial
+    '';
+  };
+
+  boot.kernelParams = [
+    "console=ttyS0,115200n8"
+  ];
+
+  # Networking
+  networking.hostName = "dev";
+  networking.useDHCP = true;
+  networking.firewall.enable = true;
+
+  # Locale
+  time.timeZone = "America/Chicago";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  # SSH
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "no";
+      PubkeyAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  # User
+  users.users.brad = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    shell = pkgs.fish;
+  };
+
+  # Programs
+  programs.fish.enable = true;
+  programs.git.enable = true;
+  programs.tmux.enable = true;
+
+  environment.variables.EDITOR = "emacs";
+
+  environment.systemPackages = with pkgs; [
+    # General utilities
+    curl
+    wget
+    keychain
+
+    # Git
+    delta
+
+    # Emacs and its extensions
+    ((emacsPackagesFor emacs-nox).emacsWithPackages (epkgs: [
+      epkgs.magit
+      epkgs.eat
+      epkgs.markdown-mode
+      (epkgs.treesit-grammars.with-grammars (grammars: [
+        grammars.tree-sitter-rust
+      ]))
+    ]))
+
+    # Rust toolchain
+    cargo
+    rustc
+    rust-analyzer
+    rustfmt
+    clippy
+
+    # Native compilation tools
+    gcc
+    gnumake
+    pkg-config
+  ];
+
+  # Compressed RAM-based swap
+  zramSwap.enable = true;
+
+  # Original installation version
+  system.stateVersion = "26.11";
+}
