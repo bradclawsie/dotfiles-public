@@ -1,6 +1,10 @@
 
 { pkgs, ... }:
 
+let
+  local = import ./local.nix;
+in
+
 {
   # Boot
   boot.loader = {
@@ -13,6 +17,7 @@
   # Networking
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
+  networking.hosts = local.hosts or {};
 
   # Locale
   time.timeZone = "America/Chicago";
