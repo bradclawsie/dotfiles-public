@@ -1,0 +1,1 @@
+../lenovo-base/local.nix
