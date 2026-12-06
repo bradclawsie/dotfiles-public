@@ -1,0 +1,1 @@
+../lenovo-base/packages.nix
