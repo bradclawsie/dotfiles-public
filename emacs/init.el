@@ -73,6 +73,9 @@
  '(:rust-analyzer
    (:check (:command "clippy"))))
 
+;;; Perl
+(add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
+
 ;;; Markdown
 
 (use-package markdown-mode

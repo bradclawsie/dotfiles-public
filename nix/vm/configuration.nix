@@ -53,6 +53,8 @@
   };
 
   # Programs
+  nixpkgs.config.allowUnfree = true;
+
   programs.fish.enable = true;
   programs.git.enable = true;
   programs.tmux.enable = true;
@@ -64,6 +66,12 @@
     curl
     wget
     keychain
+    ripgrep
+
+    # AI
+    antigravity-cli
+    codex
+    claude-code
 
     # Git
     delta
@@ -73,6 +81,7 @@
       epkgs.magit
       epkgs.eat
       epkgs.markdown-mode
+      epkgs.nix-mode
       (epkgs.treesit-grammars.with-grammars (grammars: [
         grammars.tree-sitter-rust
       ]))
