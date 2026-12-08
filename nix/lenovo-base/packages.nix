@@ -17,6 +17,7 @@
     delta
     emacs-nox
     keychain
+    nixfmt
     pass
     wget
   ];

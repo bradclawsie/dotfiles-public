@@ -66,6 +66,7 @@
     curl
     wget
     keychain
+    nixfmt
     ripgrep
 
     # AI
