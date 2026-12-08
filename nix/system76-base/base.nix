@@ -4,7 +4,6 @@
 let
   local = import ./local.nix;
 in
-
 {
   # Boot
   boot.loader = {
@@ -14,19 +13,51 @@ in
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Power Management for System76 only
+  # System76 power management
   hardware.system76.enableAll = true;
   services.power-profiles-daemon.enable = false;
 
-  # Trackpad - ensure libinput is enabled for touchpad gestures and two-finger scrolling
+  # Touchpad
   services.libinput = {
     enable = true;
+
     touchpad = {
       tapping = true;
-      naturalScrolling = true; # Optional: set to false for traditional scrolling
+      naturalScrolling = true;
       scrollMethod = "twofinger";
     };
   };
+
+  # Lemur Pro (lemp14) touchpad resume workaround.
+  systemd.services.touchpad-reset = {
+    description = "Reset Lemur Pro touchpad";
+
+    serviceConfig.Type = "oneshot";
+
+    script = ''
+      set -e
+
+      driver=/sys/bus/i2c/drivers/i2c_hid_acpi
+      device=i2c-FTCS1000:01
+
+      if [ -e "$driver/$device" ]; then
+        echo "Resetting touchpad"
+        echo -n "$device" > "$driver/unbind"
+        sleep 1
+        echo -n "$device" > "$driver/bind"
+        echo "Touchpad reset completed"
+      fi
+    '';
+  };
+
+  # Schedule the touchpad reset asynchronously after resume,
+  # allowing the kernel and graphical session to recover first.
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemd-run \
+      --unit=touchpad-reset-delay \
+      --on-active=10s \
+      ${pkgs.systemd}/bin/systemctl start touchpad-reset.service
+  '';
 
   # Networking
   networking.networkmanager.enable = true;
