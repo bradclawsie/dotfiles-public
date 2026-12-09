@@ -25,7 +25,10 @@
   networking.hostName = "dev";
   networking.useDHCP = true;
   networking.firewall.enable = true;
-
+  # Allow one port to be open for web dev debugging.
+  # Apps in vm must bind to 0.0.0.0:8080 .
+  networking.firewall.allowedTCPPorts = [ 8080 ];
+  
   # Locale
   time.timeZone = "America/Chicago";
   i18n.defaultLocale = "en_US.UTF-8";
