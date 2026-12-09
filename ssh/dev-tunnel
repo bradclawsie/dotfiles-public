@@ -1,0 +1,2 @@
+# access with http://localhost:8080
+ssh -N -L 8080:127.0.0.1:8080 brad@dev
