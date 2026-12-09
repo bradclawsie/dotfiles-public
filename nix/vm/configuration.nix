@@ -61,7 +61,8 @@
   programs.fish.enable = true;
   programs.git.enable = true;
   programs.tmux.enable = true;
-
+  programs.nix-ld.enable = true;
+  
   environment.variables.EDITOR = "emacs";
 
   environment.systemPackages = with pkgs; [
