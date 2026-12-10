@@ -44,6 +44,8 @@
   :commands eat
   :hook (eshell-load . eat-eshell-mode))
 
+(add-hook 'eat-mode-hook (lambda () (display-line-numbers-mode -1)))
+
 ;;; Rust
 
 (require 'treesit)
