@@ -59,6 +59,13 @@
 
 ;;; Eglot
 
+;; Use nested Cargo manifests as project roots.
+(require 'project)
+(add-to-list 'project-vc-extra-root-markers "Cargo.toml")
+
+;; Allow Flymake checks in this local crate.
+(add-to-list 'trusted-content "~/repos/")
+
 (use-package eglot
   :ensure nil
   :hook (rust-ts-mode . eglot-ensure)
