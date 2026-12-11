@@ -67,6 +67,7 @@
 
   environment.systemPackages = with pkgs; [
     # General utilities
+    bubblewrap
     curl
     wget
     keychain
