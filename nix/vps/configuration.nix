@@ -30,11 +30,11 @@
 
   # System packages
   environment.systemPackages = with pkgs; [
+    delta
     emacs-nox
-    fish
-    git
+    keychain
+    ripgrep
     rsync
-    tmux
     wget
   ];
 
