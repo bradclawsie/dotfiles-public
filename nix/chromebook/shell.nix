@@ -51,6 +51,7 @@ pkgs.mkShell {
     nono
     openspec
     pass
+    perl
     pkg-config
     ripgrep
     rustc
