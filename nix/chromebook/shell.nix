@@ -57,9 +57,7 @@ pkgs.mkShell {
     rustc
     rust-analyzer
     rustfmt
-    sqlite
     statix
-    topcoat-cli
     tmux
     wget
 
