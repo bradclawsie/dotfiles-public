@@ -13,7 +13,10 @@ if status is-interactive
     set -gx ALTERNATE_EDITOR nano
     set -gx VISUAL emacsclient
 
-    keychain --eval --agents ssh id_ed25519 | source
+    if status is-interactive
+       keychain add --quiet ~/.ssh/id_ed25519
+       keychain env --shell fish | source
+    end
     
     if not pgrep -x "emacs" > /dev/null
          emacs --daemon
