@@ -78,6 +78,7 @@
     # AI
     antigravity-cli
     codex
+    openspec
     # nono is included via nono.nix
 
     # Git
