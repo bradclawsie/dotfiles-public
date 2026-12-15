@@ -72,8 +72,12 @@
     curl
     wget
     keychain
-    nixfmt
     ripgrep
+
+    # Nix related
+    deadnix
+    nixfmt
+    statix
 
     # AI
     antigravity-cli
