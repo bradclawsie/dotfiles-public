@@ -35,7 +35,7 @@
   };
 
   programs.fish.shellAliases = {
-    ncodex = "nono run --profile nolabs-ai/codex --allow-cwd -- codex";
-    nagy = "nono run --profile nolabs-ai/antigravity --allow-cwd -- agy";
+    nagy = "nono run --profile nolabs-ai/antigravity --allow-cwd --read /run/current-system/sw/bin --read /nix/store -- agy";
+    ncodex = "nono run --profile nolabs-ai/codex --allow-cwd --read /run/current-system/sw/bin --read /nix/store -- codex --no-daemon --sandbox danger-full-access --ask-for-approval on-request";
   };
 }
