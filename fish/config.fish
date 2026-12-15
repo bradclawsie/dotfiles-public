@@ -14,7 +14,11 @@ if status is-interactive
     set -gx VISUAL emacsclient
 
     keychain --eval --agents ssh id_ed25519 | source
-
+    
+    if not pgrep -x "emacs" > /dev/null
+         emacs --daemon
+    end
+   
     clear
 end
 
@@ -24,26 +28,4 @@ set -gx PERL_READLINE_NOWARN yes
 
 if test -d $HOME/bin
     fish_add_path -p $HOME/bin
-end
-
-if test -d $HOME/local/bin
-    fish_add_path -p $HOME/local/bin
-end
-
-if test -d $HOME/.local/bin
-    fish_add_path -p $HOME/.local/bin
-end
-
-if test -d $HOME/go/bin
-    fish_add_path -p $HOME/go/bin
-end
-
-if status is-interactive
-   if not pgrep -x "emacs" > /dev/null
-      emacs --daemon
-   end
-end
-
-if test -f $HOME/.config/fish/env.fish
-    source $HOME/.config/fish/env.fish
 end

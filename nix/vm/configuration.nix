@@ -4,6 +4,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./nono.nix
   ];
 
   # Boot
@@ -77,7 +78,7 @@
     # AI
     antigravity-cli
     codex
-    claude-code
+    # nono is included via nono.nix
 
     # Git
     delta
