@@ -73,6 +73,7 @@
     wget
     keychain
     ripgrep
+    sqlite
 
     # Nix related
     deadnix
@@ -105,6 +106,7 @@
     rust-analyzer
     rustfmt
     clippy
+    topcoat-cli
 
     # Native compilation tools
     gcc
