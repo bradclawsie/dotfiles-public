@@ -37,6 +37,23 @@
     ];
   };
 
+  users.groups.vault = {};
+
+  users.users.vault = {
+    isSystemUser = true;
+    group = "vault";
+
+    home = "/home/vault";
+    createHome = true;
+    homeMode = "0700";
+
+    shell = "${pkgs.git}/bin/git-shell";
+
+    openssh.authorizedKeys.keys = [
+      "restrict ssh-ed25519 YOUR_PUBLIC_KEY"
+    ];
+  };
+
   systemd.tmpfiles.rules = [
     "d /srv/git 0755 git git -"
   ];
