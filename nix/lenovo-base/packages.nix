@@ -20,7 +20,6 @@
     emacs-nox
     keychain
     nixfmt
-    pass
     passage
     wget
     yubikey-manager
