@@ -50,7 +50,6 @@ pkgs.mkShell {
     nixfmt
     nono
     openspec
-    pass
     perl
     pkg-config
     ripgrep
