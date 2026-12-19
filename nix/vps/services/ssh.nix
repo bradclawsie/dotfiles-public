@@ -43,7 +43,7 @@
       PermitEmptyPasswords = false;
 
       # Authorized users
-      AllowUsers = [ "brad" "git" ];
+      AllowUsers = [ "brad" "git" "vault" ];
 
       # Authentication limits
       MaxAuthTries = 3;
