@@ -13,6 +13,8 @@ if status is-interactive
     set -gx ALTERNATE_EDITOR nano
     set -gx VISUAL emacsclient
 
+    set -gx PASSAGE_RECIPIENTS_FILE "$HOME/.passage/recipients"
+
     if status is-interactive
        keychain add --quiet ~/.ssh/id_ed25519
        keychain env --shell fish | source
