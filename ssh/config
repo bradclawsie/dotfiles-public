@@ -19,6 +19,16 @@ Host b7j0c-git
 	User git
 	IdentityFile ~/.ssh/id_ed25519
 	IdentitiesOnly yes
+	ForwardAgent no
+	AddKeysToAgent yes
+
+Host b7j0c-vault
+	HostName b7j0c.org
+	User vault
+	IdentityFile ~/.ssh/vault
+	IdentitiesOnly yes
+	ForwardAgent no
+	AddKeysToAgent no
 
 Host sr.ht
 	HostName git.sr.ht
