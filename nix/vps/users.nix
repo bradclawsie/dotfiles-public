@@ -50,7 +50,7 @@
     shell = "${pkgs.git}/bin/git-shell";
 
     openssh.authorizedKeys.keys = [
-      "restrict ssh-ed25519 YOUR_PUBLIC_KEY"
+      "restrict ssh-ed25519 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJbxWvYw1H7msBxo9NTQE3WmijtSPR8aDNjTzG6KqpmQ vault"
     ];
   };
 

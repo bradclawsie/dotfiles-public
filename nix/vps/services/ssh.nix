@@ -28,9 +28,10 @@
     ];
 
     extraConfig = ''
-      Match User git
+      Match User git,vault
         PermitTTY no
         DisableForwarding yes
+        PermitUserRC no
       Match all
     '';
 
