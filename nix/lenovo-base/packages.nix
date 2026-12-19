@@ -14,11 +14,15 @@
   environment.variables.EDITOR = "emacs";
 
   environment.systemPackages = with pkgs; [
+    age
+    age-plugin-yubikey
     delta
     emacs-nox
     keychain
     nixfmt
     pass
+    passage
     wget
+    yubikey-manager
   ];
 }

@@ -15,6 +15,9 @@
   # Printing
   services.printing.enable = true;
 
+  # PCCard (Yubikey)
+  services.pcscd.enable = true;
+
   # Audio
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
