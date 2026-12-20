@@ -17,7 +17,7 @@ Host b7j0c
 Host b7j0c-git
 	HostName b7j0c.org
 	User git
-	IdentityFile ~/.ssh/id_ed25519
+	IdentityFile ~/.ssh/git
 	IdentitiesOnly yes
 	ForwardAgent no
 	AddKeysToAgent yes
@@ -33,24 +33,24 @@ Host b7j0c-vault
 Host sr.ht
 	HostName git.sr.ht
 	User git
-	IdentityFile ~/.ssh/id_ed25519
+	IdentityFile ~/.ssh/git
 	IdentitiesOnly yes
 
 Host git.sr.ht
 	HostName git.sr.ht
 	User git
-	IdentityFile ~/.ssh/id_ed25519
+	IdentityFile ~/.ssh/git
 	IdentitiesOnly yes
 
 Host github
 	HostName github.com
 	User git
-	IdentityFile ~/.ssh/id_ed25519
+	IdentityFile ~/.ssh/git
 	IdentitiesOnly yes
 
 Host codeberg
 	HostName codeberg.org
 	User git
-	IdentityFile ~/.ssh/id_ed25519
+	IdentityFile ~/.ssh/git
 	IdentitiesOnly yes
 

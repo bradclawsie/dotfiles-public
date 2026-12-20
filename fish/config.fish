@@ -16,7 +16,7 @@ if status is-interactive
     set -gx PASSAGE_RECIPIENTS_FILE "$HOME/.passage/recipients"
 
     if status is-interactive
-       keychain add --quiet ~/.ssh/id_ed25519
+       keychain add --quiet ~/.ssh/git
        keychain env --shell fish | source
     end
     
