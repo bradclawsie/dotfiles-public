@@ -82,6 +82,17 @@
  '(:rust-analyzer
    (:check (:command "clippy"))))
 
+;; Automatically format Rust buffers before saving.
+(defun my/rust-format-before-save ()
+  (when (eglot-managed-p)
+    (eglot-format-buffer)))
+
+(add-hook 'rust-ts-mode-hook
+          (lambda ()
+            (add-hook 'before-save-hook
+                      #'my/rust-format-before-save
+                      -10 t)))
+
 ;;; Perl
 (add-to-list 'major-mode-remap-alist '(perl-mode . cperl-mode))
 
